@@ -430,7 +430,7 @@ export function SettingsView({
         <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-xs text-[var(--ym-ink-secondary)]">
           <span>YouTube v9.9.9.9 Web</span>
           <a
-            href="https://github.com/vu141285-commits/ymusic9.9.9.9"
+            href="https://github.com/vu141285-commits/karaoke"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 font-medium text-[var(--ym-accent)] hover:underline"

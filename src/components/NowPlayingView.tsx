@@ -3,11 +3,11 @@ import {
   ArrowDown,
   ArrowUp,
   ChevronDown,
-  Download,
   ExternalLink,
   Gauge,
   Headphones,
   Heart,
+  Link2,
   ListMusic,
   Loader2,
   Pause,
@@ -311,7 +311,7 @@ export function NowPlayingView({
                   title={t.actionSaveOffline}
                   className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--ym-divider)] text-[var(--ym-ink)] hover:bg-[var(--ym-surface-dim)]"
                 >
-                  <Download className="h-4 w-4" />
+                  <Link2 className="h-4 w-4" />
                 </button>
                 <a
                   href={`https://www.youtube.com/watch?v=${encodeURIComponent(track.id)}`}

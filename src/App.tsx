@@ -2,11 +2,11 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import {
   ArrowLeft,
   Cookie,
-  Download,
   Filter,
   History,
   Keyboard,
   Library,
+  Link2,
   ListMusic,
   Menu,
   MessageSquare,
@@ -23,7 +23,6 @@ import {
   X,
 } from "lucide-react";
 import { DetailView } from "./components/DetailView";
-import { DownloadsView } from "./components/DownloadsView";
 import { EqualizerModal } from "./components/EqualizerModal";
 import { FeedView } from "./components/FeedView";
 import { HistoryView } from "./components/HistoryView";
@@ -58,7 +57,6 @@ import type {
   LoopMode,
   MainSection,
   PageTab,
-  QuickDownloadPreset,
   SavedChannel,
   SearchSource,
   SponsorSegment,
@@ -917,12 +915,46 @@ export default function App() {
     [showToast, t.toastLiked, t.toastUnliked],
   );
 
+  const copyTextToClipboard = useCallback(async (text: string): Promise<boolean> => {
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch {
+      // fall through to textarea fallback (iframe safe)
+    }
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch {
+      return false;
+    }
+  }, []);
+
   const saveRef = useCallback(
     (item: FeedItem) => {
-      setSavedRefs((prev) => (prev.some((i) => i.id === item.id) ? prev : [item, ...prev]));
-      showToast(t.toastSavedRef);
+      const url =
+        item.kind === "video"
+          ? `https://www.youtube.com/watch?v=${item.id}`
+          : item.url
+          ? item.url.startsWith("http")
+            ? item.url
+            : `https://www.youtube.com${item.url}`
+          : window.location.href;
+      void copyTextToClipboard(url).then((ok) => {
+        showToast(ok ? (isVi ? "Đã sao chép link" : "Link copied") : url);
+      });
     },
-    [showToast, t.toastSavedRef],
+    [copyTextToClipboard, showToast, isVi],
   );
 
   const createPlaylist = useCallback(
@@ -1225,7 +1257,6 @@ export default function App() {
   ];
   const navGroup2: Array<{ id: MainSection; label: string; icon: React.ComponentType<{ className?: string }> }> = [
     { id: "play_again", label: t.sectionPlayAgain, icon: History },
-    { id: "downloads", label: t.sectionDownloads, icon: Download },
     { id: "settings", label: t.sectionSettings, icon: Settings },
   ];
 
@@ -1293,7 +1324,7 @@ export default function App() {
 
         <div className="my-2 border-t border-[var(--ym-divider)]" />
         <a
-          href="https://github.com/vu141285-commits/ymusic9.9.9.9/issues"
+          href="https://github.com/vu141285-commits/karaoke/issues"
           target="_blank"
           rel="noopener noreferrer"
           className="flex w-full items-center gap-3.5 rounded-lg px-3 py-2 text-left text-[13px] font-medium text-[var(--ym-ink-soft)] transition-colors hover:bg-[var(--ym-placeholder)]/70 hover:text-[var(--ym-ink-strong)]"
@@ -1527,11 +1558,29 @@ export default function App() {
 
               <button
                 type="button"
-                onClick={() => navigateSection("downloads")}
+                onClick={() => {
+                  const url = currentTrack
+                    ? `https://www.youtube.com/watch?v=${currentTrack.id}`
+                    : window.location.href;
+                  void copyTextToClipboard(url).then((ok) => {
+                    showToast(
+                      ok
+                        ? currentTrack
+                          ? isVi
+                            ? "Đã sao chép link bài hát"
+                            : "Track link copied"
+                          : isVi
+                          ? "Đã sao chép link trang"
+                          : "Page link copied"
+                        : url,
+                    );
+                  });
+                }}
+                title={currentTrack ? (isVi ? "Sao chép link bài đang phát" : "Copy current track link") : (isVi ? "Sao chép link" : "Copy link")}
                 className="hidden h-8 items-center gap-1.5 rounded-full bg-[var(--ym-accent)] px-3 text-xs font-semibold text-white hover:opacity-90 sm:inline-flex"
               >
-                <Download className="h-3.5 w-3.5" />
-                <span>{isVi ? "Tải video" : "Download"}</span>
+                <Link2 className="h-3.5 w-3.5" />
+                <span>{isVi ? "Copy link" : "Copy link"}</span>
               </button>
 
               <button
@@ -1790,24 +1839,6 @@ export default function App() {
                       setHistory([]);
                       showToast(t.settingsClearHistoryDone);
                     }}
-                  />
-                ) : section === "downloads" ? (
-                  <DownloadsView
-                    refs={savedRefs}
-                    currentVideoId={currentTrack?.id}
-                    preset={settings.quickDownload}
-                    dsp={settings.dsp}
-                    isVi={isVi}
-                    t={t}
-                    handlers={itemHandlers}
-                    onUpdatePreset={(patch: Partial<QuickDownloadPreset>) =>
-                      updateSettings({ quickDownload: { ...settings.quickDownload, ...patch } })
-                    }
-                    onOpenEq={() => setEqOpen(true)}
-                    onRemoveRef={(id) => setSavedRefs((prev) => prev.filter((i) => i.id !== id))}
-                    onClearRefs={() => setSavedRefs([])}
-                    onPlayAll={(items) => playAll(items, false)}
-                    onCopyToast={showToast}
                   />
                 ) : (
                   <SettingsView

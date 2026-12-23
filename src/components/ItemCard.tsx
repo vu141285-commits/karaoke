@@ -2,9 +2,9 @@ import React, { useEffect, useRef, useState } from "react";
 import {
   BadgeCheck,
   Disc3,
-  Download,
   ExternalLink,
   Heart,
+  Link2,
   ListMusic,
   ListPlus,
   MoreVertical,
@@ -132,7 +132,7 @@ function ItemMenu({
             }}
             className="flex w-full items-center gap-2.5 px-3 py-2 text-left text-xs font-medium text-[var(--ym-ink)] hover:bg-[var(--ym-surface-dim)]"
           >
-            <Download className="h-3.5 w-3.5" />
+            <Link2 className="h-3.5 w-3.5" />
             {t.actionSaveOffline}
           </button>
           <button

@@ -4,7 +4,7 @@ export type DspSourceMode = "idle" | "preview" | "file";
 
 /**
  * Generates an FFmpeg `-af` audio filter chain matching the 6 DSP channels.
- * Used by DownloadsView when generating yt-dlp commands.
+ * Used in EqualizerModal so users can copy the filter string for local FFmpeg processing.
  */
 export function buildFfmpegDspFilter(dsp: DspSettings): string {
   if (!dsp.enabled) return "";
