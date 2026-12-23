@@ -192,6 +192,12 @@ export default function App() {
   const [loopMode, setLoopMode] = useState<LoopMode>("off");
   const [audioOnly, setAudioOnly] = useState(settings.audioOnlyDefault);
   const [nowPlayingOpen, setNowPlayingOpen] = useState(false);
+  const [videoFullscreen, setVideoFullscreen] = useState(false);
+  const [isNativeFullscreen, setIsNativeFullscreen] = useState(false);
+  const videoFullscreenRef = useRef(false);
+  videoFullscreenRef.current = videoFullscreen;
+  const enteredNativeFsRef = useRef(false);
+  const pushedFsHistoryRef = useRef(false);
   const [nowPlayingTab, setNowPlayingTab] = useState<"queue" | "related" | "details" | "comments">("queue");
   const [videoDetails, setVideoDetails] = useState<VideoDetails | null>(null);
   const [relatedTracks, setRelatedTracks] = useState<FeedItem[]>([]);
@@ -288,8 +294,8 @@ export default function App() {
           wrap.style.height = `${rect.height}px`;
           wrap.style.opacity = "1";
           wrap.style.pointerEvents = "auto";
-          wrap.style.zIndex = "25";
-          wrap.style.borderRadius = "12px";
+          wrap.style.zIndex = videoFullscreen ? "55" : "25";
+          wrap.style.borderRadius = videoFullscreen ? "0px" : "12px";
           return;
         }
       }
@@ -305,16 +311,173 @@ export default function App() {
 
     syncPos();
     const raf = requestAnimationFrame(syncPos);
-    const id = window.setInterval(syncPos, 200);
+    const t50 = window.setTimeout(syncPos, 50);
+    const t160 = window.setTimeout(syncPos, 160);
+    const id = window.setInterval(syncPos, 150);
     window.addEventListener("resize", syncPos);
     window.addEventListener("scroll", syncPos, true);
+    window.addEventListener("orientationchange", syncPos);
+    document.addEventListener("fullscreenchange", syncPos);
+    document.addEventListener("webkitfullscreenchange", syncPos);
+    const vv = window.visualViewport;
+    vv?.addEventListener("resize", syncPos);
+    vv?.addEventListener("scroll", syncPos);
     return () => {
       cancelAnimationFrame(raf);
+      window.clearTimeout(t50);
+      window.clearTimeout(t160);
       window.clearInterval(id);
       window.removeEventListener("resize", syncPos);
       window.removeEventListener("scroll", syncPos, true);
+      window.removeEventListener("orientationchange", syncPos);
+      document.removeEventListener("fullscreenchange", syncPos);
+      document.removeEventListener("webkitfullscreenchange", syncPos);
+      vv?.removeEventListener("resize", syncPos);
+      vv?.removeEventListener("scroll", syncPos);
     };
-  }, [nowPlayingOpen, audioOnly, currentTrack, sidebarOpen]);
+  }, [nowPlayingOpen, audioOnly, currentTrack, sidebarOpen, videoFullscreen]);
+
+  // Native Fullscreen helpers (works on PC & Android; gracefully falls back to 100dvh overlay if blocked)
+  const getNativeFullscreenElement = () => {
+    const doc = document as Document & { webkitFullscreenElement?: Element | null };
+    return doc.fullscreenElement ?? doc.webkitFullscreenElement ?? null;
+  };
+
+  const tryEnterNativeFullscreen = useCallback(() => {
+    try {
+      const el = document.documentElement as HTMLElement & { webkitRequestFullscreen?: () => Promise<void> | void };
+      if (getNativeFullscreenElement()) {
+        setIsNativeFullscreen(true);
+        return;
+      }
+      if (typeof el.requestFullscreen === "function") {
+        const res = el.requestFullscreen();
+        if (res && typeof res.then === "function") {
+          res
+            .then(() => {
+              enteredNativeFsRef.current = true;
+              setIsNativeFullscreen(true);
+            })
+            .catch(() => {
+              // Restricted iframe or browser declined native fullscreen; 100dvh CSS fullscreen remains active
+            });
+        }
+      } else if (typeof el.webkitRequestFullscreen === "function") {
+        el.webkitRequestFullscreen();
+        enteredNativeFsRef.current = true;
+        setIsNativeFullscreen(true);
+      }
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  const exitNativeFullscreen = useCallback(() => {
+    try {
+      enteredNativeFsRef.current = false;
+      const doc = document as Document & { webkitExitFullscreen?: () => Promise<void> | void };
+      if (getNativeFullscreenElement()) {
+        if (typeof doc.exitFullscreen === "function") {
+          doc.exitFullscreen().catch(() => {});
+        } else if (typeof doc.webkitExitFullscreen === "function") {
+          doc.webkitExitFullscreen();
+        }
+      }
+      setIsNativeFullscreen(false);
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  const openVideoFullscreen = useCallback(() => {
+    setAudioOnly(false);
+    setNowPlayingOpen(true);
+    setVideoFullscreen(true);
+    if (!pushedFsHistoryRef.current) {
+      try {
+        window.history.pushState({ ymVideoFs: true }, "");
+        pushedFsHistoryRef.current = true;
+      } catch {
+        // ignore history error
+      }
+    }
+    tryEnterNativeFullscreen();
+  }, [tryEnterNativeFullscreen]);
+
+  const minimizeVideoFullscreen = useCallback(() => {
+    exitNativeFullscreen();
+    setVideoFullscreen(false);
+    if (pushedFsHistoryRef.current) {
+      pushedFsHistoryRef.current = false;
+      try {
+        if (window.history.state?.ymVideoFs) window.history.back();
+      } catch {
+        // ignore
+      }
+    }
+  }, [exitNativeFullscreen]);
+
+  const closeVideoFullscreen = useCallback(() => {
+    exitNativeFullscreen();
+    setVideoFullscreen(false);
+    setNowPlayingOpen(false);
+    if (pushedFsHistoryRef.current) {
+      pushedFsHistoryRef.current = false;
+      try {
+        if (window.history.state?.ymVideoFs) window.history.back();
+      } catch {
+        // ignore
+      }
+    }
+  }, [exitNativeFullscreen]);
+
+  const toggleNativeFullscreen = useCallback(() => {
+    if (getNativeFullscreenElement()) exitNativeFullscreen();
+    else tryEnterNativeFullscreen();
+  }, [exitNativeFullscreen, tryEnterNativeFullscreen]);
+
+  // Keep state synced when user exits browser fullscreen (PC Esc / Android gesture)
+  useEffect(() => {
+    const onFsChange = () => {
+      const fsEl = getNativeFullscreenElement();
+      setIsNativeFullscreen(Boolean(fsEl));
+      if (!fsEl && enteredNativeFsRef.current) {
+        enteredNativeFsRef.current = false;
+        if (videoFullscreenRef.current) {
+          setVideoFullscreen(false);
+          setNowPlayingOpen(false);
+          if (pushedFsHistoryRef.current) {
+            pushedFsHistoryRef.current = false;
+            try {
+              if (window.history.state?.ymVideoFs) window.history.back();
+            } catch {
+              // ignore
+            }
+          }
+        }
+      }
+    };
+    document.addEventListener("fullscreenchange", onFsChange);
+    document.addEventListener("webkitfullscreenchange", onFsChange);
+    return () => {
+      document.removeEventListener("fullscreenchange", onFsChange);
+      document.removeEventListener("webkitfullscreenchange", onFsChange);
+    };
+  }, []);
+
+  // Android hardware/gesture Back button closes fullscreen video instead of leaving the app
+  useEffect(() => {
+    const onPopState = () => {
+      if (videoFullscreenRef.current && pushedFsHistoryRef.current) {
+        pushedFsHistoryRef.current = false;
+        exitNativeFullscreen();
+        setVideoFullscreen(false);
+        setNowPlayingOpen(false);
+      }
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, [exitNativeFullscreen]);
 
   // Sleep timer countdown
   useEffect(() => {
@@ -516,7 +679,7 @@ export default function App() {
   playQueueIndexRef.current = playQueueIndex;
 
   const playItem = useCallback(
-    (item: FeedItem, contextItems?: FeedItem[]) => {
+    (item: FeedItem, contextItems?: FeedItem[], openFullscreen = true) => {
       if (item.kind !== "video") return;
       const list = contextItems && contextItems.length > 0 ? contextItems.filter((i) => i.kind === "video") : [item];
       const idx = Math.max(0, list.findIndex((i) => i.id === item.id));
@@ -524,8 +687,11 @@ export default function App() {
       setQueueIndex(idx);
       player.loadVideo(item.id);
       pushHistory(item);
+      if (openFullscreen) {
+        openVideoFullscreen();
+      }
     },
-    [player, pushHistory],
+    [player, pushHistory, openVideoFullscreen],
   );
 
   const playAll = useCallback(
@@ -537,9 +703,9 @@ export default function App() {
       setQueueIndex(0);
       player.loadVideo(list[0].id);
       pushHistory(list[0]);
-      setNowPlayingOpen(true);
+      openVideoFullscreen();
     },
-    [player, pushHistory],
+    [player, pushHistory, openVideoFullscreen],
   );
 
   const nextTrack = useCallback(() => {
@@ -1061,6 +1227,7 @@ export default function App() {
         if (speedPitchOpen) return setSpeedPitchOpen(false);
         if (playlistModalTrack) return setPlaylistModalTrack(null);
         if (suggestOpen) return setSuggestOpen(false);
+        if (videoFullscreen) return closeVideoFullscreen();
         if (nowPlayingOpen) return setNowPlayingOpen(false);
         if (signInOpen) return setSignInOpen(false);
         return;
@@ -1140,6 +1307,8 @@ export default function App() {
     speedPitchOpen,
     playlistModalTrack,
     suggestOpen,
+    videoFullscreen,
+    closeVideoFullscreen,
     nowPlayingOpen,
     signInOpen,
     currentTrack,
@@ -1870,6 +2039,8 @@ export default function App() {
       {currentTrack && (
         <NowPlayingView
           open={nowPlayingOpen}
+          videoFullscreen={videoFullscreen}
+          isNativeFullscreen={isNativeFullscreen}
           track={currentTrack}
           details={videoDetails}
           queue={queue}
@@ -1901,14 +2072,24 @@ export default function App() {
           onLoadMoreRelated={() => void loadMoreQueueTracks("related")}
           onOpenEq={() => setEqOpen(true)}
           onOpenSpeedPitch={() => setSpeedPitchOpen(true)}
-          onClose={() => setNowPlayingOpen(false)}
+          onClose={() => closeVideoFullscreen()}
+          onEnterFullscreen={openVideoFullscreen}
+          onMinimizeFullscreen={minimizeVideoFullscreen}
+          onToggleNativeFullscreen={toggleNativeFullscreen}
+          onCloseFullscreen={closeVideoFullscreen}
           onTogglePlay={player.togglePlay}
           onPrev={prevTrack}
           onNext={nextTrack}
           onSeek={player.seekTo}
           onToggleShuffle={() => setShuffle((s) => !s)}
           onCycleLoop={cycleLoop}
-          onToggleAudioOnly={() => setAudioOnly((a) => !a)}
+          onToggleAudioOnly={() => {
+            const next = !audioOnly;
+            setAudioOnly(next);
+            if (next && videoFullscreenRef.current) {
+              minimizeVideoFullscreen();
+            }
+          }}
           onRateChange={handleRateChange}
           onSetSleepMinutes={setSleepMinutes}
           onToggleLike={() => toggleLike(currentTrack)}
@@ -1937,7 +2118,7 @@ export default function App() {
               setQueueIndex(0);
             }
           }}
-          onPlayRelated={(item) => playItem(item, relatedTracks)}
+          onPlayRelated={(item) => playItem(item, relatedTracks, false)}
           onOpenChannel={(url, title) =>
             void openDetailRoute({
               type: url.includes("music.youtube.com") ? "ytm_browse" : "yt_channel",
@@ -2046,7 +2227,7 @@ export default function App() {
 
       {/* Toast */}
       {toast && (
-        <div className="pointer-events-none fixed bottom-24 left-1/2 z-[60] -translate-x-1/2 rounded-lg border border-[var(--ym-divider)] bg-[var(--ym-surface-elevated)] px-4 py-2 text-xs font-medium text-[var(--ym-ink-strong)] shadow-2xl">
+        <div className="pointer-events-none fixed bottom-24 left-1/2 z-[80] -translate-x-1/2 rounded-lg border border-[var(--ym-divider)] bg-[var(--ym-surface-elevated)] px-4 py-2 text-xs font-medium text-[var(--ym-ink-strong)] shadow-2xl">
           {toast}
         </div>
       )}

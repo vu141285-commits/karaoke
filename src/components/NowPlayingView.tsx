@@ -10,6 +10,9 @@ import {
   Link2,
   ListMusic,
   Loader2,
+  Maximize2,
+  Minimize,
+  Minimize2,
   Pause,
   Play,
   Plus,
@@ -32,6 +35,8 @@ import { SeekBar } from "./PlayerBar";
 
 interface NowPlayingViewProps {
   open: boolean;
+  videoFullscreen: boolean;
+  isNativeFullscreen: boolean;
   track: FeedItem;
   details: VideoDetails | null;
   queue: FeedItem[];
@@ -64,6 +69,10 @@ interface NowPlayingViewProps {
   onOpenEq: () => void;
   onOpenSpeedPitch: () => void;
   onClose: () => void;
+  onEnterFullscreen: () => void;
+  onMinimizeFullscreen: () => void;
+  onToggleNativeFullscreen: () => void;
+  onCloseFullscreen: () => void;
   onTogglePlay: () => void;
   onPrev: () => void;
   onNext: () => void;
@@ -88,6 +97,8 @@ const SLEEP_OPTIONS = [5, 15, 30, 45, 60];
 
 export function NowPlayingView({
   open,
+  videoFullscreen,
+  isNativeFullscreen,
   track,
   details,
   queue,
@@ -120,6 +131,10 @@ export function NowPlayingView({
   onOpenEq,
   onOpenSpeedPitch,
   onClose,
+  onEnterFullscreen,
+  onMinimizeFullscreen,
+  onToggleNativeFullscreen,
+  onCloseFullscreen,
   onTogglePlay,
   onPrev,
   onNext,
@@ -176,6 +191,85 @@ export function NowPlayingView({
 
   if (!open) return null;
 
+  const canNativeFullscreen =
+    typeof document !== "undefined" &&
+    Boolean(document.documentElement.requestFullscreen || (document.documentElement as HTMLElement & { webkitRequestFullscreen?: () => Promise<void> }).webkitRequestFullscreen);
+
+  if (videoFullscreen && !audioOnly) {
+    return (
+      <div className="fixed inset-0 z-[50] flex h-[100dvh] w-screen flex-col overflow-hidden bg-black">
+        {/* Always-visible slim top bar above YouTube iframe so Close is never hidden or intercepted */}
+        <div
+          className="relative z-[70] flex shrink-0 items-center justify-between gap-2 border-b border-white/10 bg-black/95 px-3 py-2 text-white"
+          style={{
+            paddingTop: "max(0.5rem, env(safe-area-inset-top))",
+            paddingLeft: "max(0.75rem, env(safe-area-inset-left))",
+            paddingRight: "max(0.75rem, env(safe-area-inset-right))",
+          }}
+        >
+          <div className="min-w-0 flex-1 pr-2">
+            <div className="truncate text-sm font-semibold leading-tight text-white">
+              {details?.title ?? track.title}
+            </div>
+            {(details?.channelTitle ?? track.channelTitle ?? track.subtitleLine1) && (
+              <div className="truncate text-[11px] text-white/60">
+                {details?.channelTitle ?? track.channelTitle ?? track.subtitleLine1}
+              </div>
+            )}
+          </div>
+
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <button
+              type="button"
+              onClick={onMinimizeFullscreen}
+              title={isVi ? "Thu nhỏ (xem hàng chờ)" : "Minimize (queue)"}
+              aria-label={isVi ? "Thu nhỏ" : "Minimize"}
+              className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-white/15 bg-white/10 px-2.5 text-xs font-medium text-white transition-colors hover:bg-white/20 active:scale-95 sm:px-3"
+            >
+              <Minimize2 className="h-4 w-4" />
+              <span className="hidden sm:inline">{isVi ? "Thu nhỏ" : "Minimize"}</span>
+            </button>
+
+            {canNativeFullscreen && (
+              <button
+                type="button"
+                onClick={onToggleNativeFullscreen}
+                title={isNativeFullscreen ? (isVi ? "Thoát toàn màn hình trình duyệt" : "Exit browser fullscreen") : (isVi ? "Toàn màn hình trình duyệt" : "Browser fullscreen")}
+                aria-label={isNativeFullscreen ? (isVi ? "Thoát toàn màn hình" : "Exit fullscreen") : (isVi ? "Toàn màn hình" : "Fullscreen")}
+                className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 bg-white/10 text-white transition-colors hover:bg-white/20 active:scale-95"
+              >
+                {isNativeFullscreen ? <Minimize className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
+              </button>
+            )}
+
+            <button
+              type="button"
+              onClick={onCloseFullscreen}
+              aria-label={t.close}
+              title={t.close}
+              className="inline-flex h-10 min-w-[44px] items-center justify-center gap-1.5 rounded-lg bg-rose-600 px-3.5 text-sm font-semibold text-white shadow-lg transition-colors hover:bg-rose-500 active:scale-95"
+            >
+              <X className="h-5 w-5" />
+              <span>{t.close}</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Full remaining viewport stage where the single persistent YouTube iframe mounts */}
+        <div
+          className="relative min-h-0 flex-1 w-full bg-black"
+          style={{
+            paddingBottom: "env(safe-area-inset-bottom)",
+            paddingLeft: "env(safe-area-inset-left)",
+            paddingRight: "env(safe-area-inset-right)",
+          }}
+        >
+          <div ref={videoStageRef} className="h-full w-full bg-black" />
+        </div>
+      </div>
+    );
+  }
+
   const largeThumb = pickBestThumb(track.thumbs, 640);
 
   return (
@@ -219,14 +313,27 @@ export function NowPlayingView({
           </button>
         </div>
 
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label={t.close}
-          className="flex h-8 w-8 items-center justify-center rounded-md text-[var(--ym-ink-secondary)] hover:bg-[var(--ym-surface-dim)] hover:text-[var(--ym-ink-strong)]"
-        >
-          <X className="h-5 w-5" />
-        </button>
+        <div className="flex items-center gap-1">
+          {!audioOnly && (
+            <button
+              type="button"
+              onClick={onEnterFullscreen}
+              title={isVi ? "Toàn màn hình" : "Fullscreen"}
+              aria-label={isVi ? "Toàn màn hình" : "Fullscreen"}
+              className="flex h-8 w-8 items-center justify-center rounded-md text-[var(--ym-ink-secondary)] hover:bg-[var(--ym-surface-dim)] hover:text-[var(--ym-ink-strong)]"
+            >
+              <Maximize2 className="h-4 w-4" />
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label={t.close}
+            className="flex h-8 w-8 items-center justify-center rounded-md text-[var(--ym-ink-secondary)] hover:bg-[var(--ym-surface-dim)] hover:text-[var(--ym-ink-strong)]"
+          >
+            <X className="h-5 w-5" />
+          </button>
+        </div>
       </div>
 
       {/* Main Content */}
