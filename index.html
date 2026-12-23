@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="vi" class="dark amoled">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YMusic Web</title>
+    <meta name="description" content="Web port of YMusic v9.9.9.9 — YouTube & YouTube Music streaming, DSP Equalizer, SponsorBlock, live comments, playlists, and download presets." />
+    <meta property="og:title" content="YMusic Web" />
+    <meta property="og:description" content="Web port of YMusic v9.9.9.9 — YouTube & YouTube Music streaming, DSP Equalizer, SponsorBlock, live comments, playlists, and download presets." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="/assets/aistudio/Gemini_Generated_Image_4934d1e0273a8194_2952b45d.png" />
+    <link rel="apple-touch-icon" href="/assets/aistudio/Gemini_Generated_Image_4934d1e0273a8194_2952b45d.png" />
+    <meta property="og:image" content="/assets/aistudio/Gemini_Generated_Image_4934d1e0273a8194_2952b45d.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      html.amoled, html.amoled body { background: #0c0c0e; color: #e6e6e8; margin: 0; height: 100%; font-family: Inter, system-ui, sans-serif; }
+      #ym-boot-err { display: none; position: fixed; inset: 0; z-index: 99999; background: #0c0c0e; color: #e6e6e8; align-items: center; justify-content: center; padding: 24px; text-align: center; }
+      #ym-boot-err.show { display: flex; }
+      #ym-boot-err .card { max-width: 440px; width: 100%; background: #141418; border: 1px solid #2c2c32; border-radius: 16px; padding: 24px; }
+      #ym-boot-err h2 { margin: 0 0 8px; font-size: 16px; color: #fff; }
+      #ym-boot-err pre { margin: 0 0 16px; font-size: 12px; color: #fb7185; white-space: pre-wrap; word-break: break-word; text-align: left; background: #08080a; padding: 10px; border-radius: 8px; max-height: 180px; overflow: auto; }
+      #ym-boot-err button { background: #e11d48; color: #fff; border: 0; border-radius: 8px; padding: 8px 16px; font-size: 12px; font-weight: 600; cursor: pointer; margin: 0 4px; }
+      #ym-boot-err button.sec { background: #1c1c20; border: 1px solid #2c2c32; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <div id="ym-boot-err">
+      <div class="card">
+        <h2>Không thể khởi chạy giao diện</h2>
+        <pre id="ym-boot-msg">Đang kiểm tra lỗi...</pre>
+        <div>
+          <button type="button" onclick="location.reload()">Tải lại</button>
+          <button type="button" class="sec" onclick="try{localStorage.clear()}catch(e){}location.reload()">Xóa cache &amp; Tải lại</button>
+        </div>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var box = document.getElementById("ym-boot-err");
+        var msg = document.getElementById("ym-boot-msg");
+        function show(text) {
+          if (!box || !msg || window.__ymBooted) return;
+          msg.textContent = text;
+          box.className = "show";
+        }
+        window.addEventListener("error", function (e) {
+          var detail = e && (e.message || (e.target && (e.target.src || e.target.href)));
+          if (detail && String(detail).indexOf("vite") === -1 && String(detail).indexOf("WebSocket") === -1) {
+            show("Lỗi tải/chạy: " + detail);
+          }
+        }, true);
+        window.addEventListener("unhandledrejection", function (e) {
+          var reason = e && e.reason ? (e.reason.message || String(e.reason)) : "Unhandled rejection";
+          if (reason.indexOf("WebSocket") === -1 && reason.indexOf("vite") === -1) {
+            show("Lỗi runtime: " + reason);
+          }
+        });
+        setTimeout(function () {
+          var root = document.getElementById("root");
+          if (!window.__ymBooted && (!root || !root.firstChild)) {
+            show("Ứng dụng chưa gắn được vào trang sau 5 giây. Hãy bấm Tải lại hoặc Xóa cache.");
+          }
+        }, 5000);
+      })();
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

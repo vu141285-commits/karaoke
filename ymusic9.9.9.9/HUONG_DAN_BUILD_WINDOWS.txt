@@ -1,0 +1,1 @@
+cd "/h/ymusic9.9.9.9/desktopRust" && export PATH="/c/Users/lenanalebaobao/.cargo/bin:/ucrt64/bin:/c/msys64/ucrt64/bin:/usr/bin:$PATH" && FFMPEG_BUILD_DIR="/h/ymusic9.9.9.9/ffmpeg-build" YMUSIC_V4_DIR="/h/ymusic9.9.9.9" bash tools/package-windows.sh --no-build --setup

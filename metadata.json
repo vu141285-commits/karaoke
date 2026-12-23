@@ -1,0 +1,6 @@
+{
+  "name": "YMusic Web",
+  "description": "Web edition of YMusic (YouTube v9.9.9.9) featuring YouTube & YT Music discovery, background audio-only playback, 6-channel DSP equalizer preset rack, SponsorBlock auto-skip, search filters, live video comments, local library & playlists, and download preset manager.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

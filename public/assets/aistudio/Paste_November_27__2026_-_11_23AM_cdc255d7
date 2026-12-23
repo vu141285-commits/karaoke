@@ -1,0 +1,381 @@
+
+lenanalebaobao@DESKTOP-6ESMJ81 UCRT64 ~
+$ taskkill //F //IM YMusic.exe 2>/dev/null || true
+SUCCESS: The process "YMusic.exe" with PID 6228 has been terminated.
+
+lenanalebaobao@DESKTOP-6ESMJ81 UCRT64 ~
+$ export TMP="C:/Users/lenanalebaobao/AppData/Local/Temp" TEMP="$TMP" TMPDIR="/tmp"
+
+lenanalebaobao@DESKTOP-6ESMJ81 UCRT64 ~
+$ export PATH="$HOME/.cargo/bin:/ucrt64/bin:/c/msys64/ucrt64/bin:/c/msys64/usr/bin:$PATH"
+
+lenanalebaobao@DESKTOP-6ESMJ81 UCRT64 ~
+$ cd /c/Users/lenanalebaobao/Documents/GitHub/YMusicV4/desktopRust && \
+> export FFMPEG_BUILD_DIR="/c/Users/lenanalebaobao/Documents/GitHub/ffmpeg-build" && \
+> YMUSIC_V4_DIR="/c/Users/lenanalebaobao/Documents/GitHub/YMusicV4" YMUSIC_VERSION_NAME="9.9.9.9" \
+> FFMPEG_USE_GYAN=0 FFMPEG_EXE="$PWD/tools/windows/ffmpeg.exe" \
+> tools/package-windows.sh --setup --out "$PWD/target/bundle"
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling cfg-if v1.0.5
+   Compiling serde_core v1.0.229
+   Compiling windows-link v0.2.1
+   Compiling smallvec v1.16.5
+   Compiling getrandom v0.4.3
+   Compiling shlex v2.0.1
+   Compiling find-msvc-tools v0.1.15
+   Compiling memchr v2.8.3
+   Compiling stable_deref_trait v1.2.1
+   Compiling pin-project-lite v0.2.17
+   Compiling version_check v0.9.5
+   Compiling serde v1.0.229
+   Compiling zeroize v1.9.1
+   Compiling foldhash v0.2.0
+   Compiling futures-core v0.3.34
+   Compiling simd-adler32 v0.3.10
+   Compiling itoa v1.0.19
+   Compiling zmij v1.0.23
+   Compiling writeable v0.6.4
+   Compiling adler2 v2.0.1
+   Compiling litemap v0.8.3
+   Compiling futures-io v0.3.34
+   Compiling typenum v1.20.1
+   Compiling equivalent v1.0.3
+   Compiling utf_types v1.0.0
+   Compiling slab v0.4.12
+   Compiling subtle v2.6.1
+   Compiling percent-encoding v2.3.2
+   Compiling icu_normalizer_data v2.4.0
+   Compiling bytes v1.12.1
+   Compiling icu_properties_data v2.4.0
+   Compiling crc32fast v1.5.5
+   Compiling futures-sink v0.3.34
+   Compiling thiserror v2.0.21
+   Compiling scopeguard v1.2.0
+   Compiling serde_json v1.0.154
+   Compiling autocfg v1.5.1
+   Compiling once_cell v1.21.4
+   Compiling libc v0.2.191
+   Compiling rustversion v1.0.23
+   Compiling futures-task v0.3.34
+   Compiling libm v0.2.16
+   Compiling crossbeam-utils v0.8.23
+   Compiling atomic-waker v1.1.2
+   Compiling crossbeam-epoch v0.9.21
+   Compiling fs_extra v1.3.0
+   Compiling dunce v1.0.5
+   Compiling crossbeam-deque v0.8.8
+   Compiling multiversion_no_op v1.0.0
+   Compiling rand_core v0.10.1
+   Compiling arrayvec v0.7.8
+   Compiling aws-lc-rs v1.19.0
+   Compiling siphasher v1.0.4
+   Compiling cpufeatures v0.3.1
+   Compiling regex-syntax v0.8.11
+   Compiling const-oid v0.9.6
+   Compiling windows-sys v0.61.2
+   Compiling windows-strings v0.5.1
+   Compiling windows-result v0.4.1
+   Compiling getrandom v0.2.17
+   Compiling sha1_smol v1.0.1
+   Compiling httparse v1.10.1
+   Compiling zerocopy v0.8.63
+   Compiling futures-channel v0.3.34
+   Compiling form_urlencoded v1.2.2
+   Compiling rustls-pki-types v1.15.1
+   Compiling untrusted v0.9.0
+   Compiling parking v2.2.1
+   Compiling rustls v0.23.46
+   Compiling lock_api v0.4.14
+   Compiling hashbrown v0.17.1
+   Compiling miniz_oxide v0.9.1
+   Compiling tracing-core v0.1.36
+   Compiling winnow v1.0.5
+   Compiling fnv v1.0.7
+   Compiling tower-service v0.3.3
+   Compiling utf8_iter v1.1.0
+   Compiling rand_core v0.6.4
+   Compiling semver v1.0.28
+   Compiling try-lock v0.2.5
+   Compiling bytemuck v1.25.2
+   Compiling parking_lot_core v0.9.12
+   Compiling base64 v0.22.1
+   Compiling compression-core v0.4.34
+   Compiling sync_wrapper v1.0.2
+   Compiling want v0.3.2
+   Compiling generic-array v0.14.7
+   Compiling base64 v0.23.1
+   Compiling ipnet v2.12.2
+   Compiling vcpkg v0.2.15
+   Compiling tower-layer v0.3.3
+   Compiling windows-registry v0.6.1
+   Compiling pkg-config v0.3.34
+   Compiling slotmap v1.1.1
+   Compiling event-listener v5.4.2
+error: linking with `x86_64-w64-mingw32-gcc` failed: exit code: 1
+  |
+  = note: "x86_64-w64-mingw32-gcc" "-fno-use-linker-plugin" "-Wl,--dynamicbase" "-Wl,--disable-auto-image-base" "-m64" "-Wl,--high-entropy-va" "C:\\Users\\lenanalebaobao\\Documents\\GitHub\\YMusicV4\\desktopRust\\target\\release\\build\\serde_core/17d7f6d079280a01\\out\\rustc1IGrFy\\symbols.o" "<2 object files omitted>" "-Wl,-Bstatic" "<sysroot>\\lib\\rustlib\\x86_64-pc-windows-gnu\\lib/{libstd-*,libpanic_unwind-*,libobject-*,libmemchr-*,libaddr2line-*,libgimli-*,libcfg_if-*,libwindows_link-*,librustc_demangle-*,libstd_detect-*,libhashbrown-*,librustc_std_workspace_alloc-*,libminiz_oxide-*,libadler2-*,libunwind-*,liblibc-*,librustc_std_workspace_core-*,liballoc-*,libcore-*,libcompiler_builtins-*}.rlib" "-Wl,-Bdynamic" "-lkernel32" "-lkernel32" "-lntdll" "-luserenv" "-lws2_32" "-ldbghelp" "-lsynchronization" "-lgcc_eh" "-l:libpthread.a" "-lmsvcrt" "-lmingwex" "-lmingw32" "-lgcc" "-lmsvcrt" "-lmingwex" "-luser32" "-lkernel32" "-Wl,--nxcompat" "-o" "C:\\Users\\lenanalebaobao\\Documents\\GitHub\\YMusicV4\\desktopRust\\target\\release\\build\\serde_core/17d7f6d079280a01\\out\\build_script_build.exe" "-Wl,--gc-sections" "-Wl,--strip-debug" "-nodefaultlibs"
+  = note: some arguments are omitted. use `--verbose` to show all linker arguments
+  = note: Cannot create temporary file in C:\Windows\: Permission denied
+
+
+error: linking with `x86_64-w64-mingw32-gcc` failed: exit code: 1
+  |
+  = note: "x86_64-w64-mingw32-gcc" "-fno-use-linker-plugin" "-Wl,--dynamicbase" "-Wl,--disable-auto-image-base" "-m64" "-Wl,--high-entropy-va" "C:\\Users\\lenanalebaobao\\Documents\\GitHub\\YMusicV4\\desktopRust\\target\\release\\build\\getrandom/f1f0cb2b44dd7246\\out\\rustcwKZpzJ\\symbols.o" "<2 object files omitted>" "-Wl,-Bstatic" "<sysroot>\\lib\\rustlib\\x86_64-pc-windows-gnu\\lib/{libstd-*,libpanic_unwind-*,libobject-*,libmemchr-*,libaddr2line-*,libgimli-*,libcfg_if-*,libwindows_link-*,librustc_demangle-*,libstd_detect-*,libhashbrown-*,librustc_std_workspace_alloc-*,libminiz_oxide-*,libadler2-*,libunwind-*,liblibc-*,librustc_std_workspace_core-*,liballoc-*,libcore-*,libcompiler_builtins-*}.rlib" "-Wl,-Bdynamic" "-lkernel32" "-lkernel32" "-lntdll" "-luserenv" "-lws2_32" "-ldbghelp" "-lsynchronization" "-lgcc_eh" "-l:libpthread.a" "-lmsvcrt" "-lmingwex" "-lmingw32" "-lgcc" "-lmsvcrt" "-lmingwex" "-luser32" "-lkernel32" "-Wl,--nxcompat" "-o" "C:\\Users\\lenanalebaobao\\Documents\\GitHub\\YMusicV4\\desktopRust\\target\\release\\build\\getrandom/f1f0cb2b44dd7246\\out\\build_script_build.exe" "-Wl,--gc-sections" "-Wl,--strip-debug" "-nodefaultlibs"
+  = note: some arguments are omitted. use `--verbose` to show all linker arguments
+  = note: Cannot create temporary file in C:\Windows\: Permission denied
+
+
+error: could not compile `getrandom` (build script) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `serde_core` (build script) due to 1 previous error
+error: linking with `x86_64-w64-mingw32-gcc` failed: exit code: 1
+  |
+  = note: "x86_64-w64-mingw32-gcc" "-fno-use-linker-plugin" "-Wl,--dynamicbase" "-Wl,--disable-auto-image-base" "-m64" "-Wl,--high-entropy-va" "C:\\Users\\lenanalebaobao\\Documents\\GitHub\\YMusicV4\\desktopRust\\target\\release\\build\\httparse/bb81a82804d4e405\\out\\rustc4wQKib\\symbols.o" "<2 object files omitted>" "-Wl,-Bstatic" "<sysroot>\\lib\\rustlib\\x86_64-pc-windows-gnu\\lib/{libstd-*,libpanic_unwind-*,libobject-*,libmemchr-*,libaddr2line-*,libgimli-*,libcfg_if-*,libwindows_link-*,librustc_demangle-*,libstd_detect-*,libhashbrown-*,librustc_std_workspace_alloc-*,libminiz_oxide-*,libadler2-*,libunwind-*,liblibc-*,librustc_std_workspace_core-*,liballoc-*,libcore-*,libcompiler_builtins-*}.rlib" "-Wl,-Bdynamic" "-lkernel32" "-lkernel32" "-lntdll" "-luserenv" "-lws2_32" "-ldbghelp" "-lsynchronization" "-lgcc_eh" "-l:libpthread.a" "-lmsvcrt" "-lmingwex" "-lmingw32" "-lgcc" "-lmsvcrt" "-lmingwex" "-luser32" "-lkernel32" "-Wl,--nxcompat" "-o" "C:\\Users\\lenanalebaobao\\Documents\\GitHub\\YMusicV4\\desktopRust\\target\\release\\build\\httparse/bb81a82804d4e405\\out\\build_script_build.exe" "-Wl,--gc-sections" "-Wl,--strip-debug" "-nodefaultlibs"
+  = note: some arguments are omitted. use `--verbose` to show all linker arguments
+  = note: Cannot create temporary file in C:\Windows\: Permission denied
+
+
+error: linking with `x86_64-w64-mingw32-gcc` failed: exit code: 1
+  |
+  = note: "x86_64-w64-mingw32-gcc" "-fno-use-linker-plugin" "-Wl,--dynamicbase" "-Wl,--disable-auto-image-base" "-m64" "-Wl,--high-entropy-va" "C:\\Users\\lenanalebaobao\\Documents\\GitHub\\YMusicV4\\desktopRust\\target\\release\\build\\proc-macro2/e98b0d6c1fe83a17\\out\\rustcxjozuY\\symbols.o" "<2 object files omitted>" "-Wl,-Bstatic" "<sysroot>\\lib\\rustlib\\x86_64-pc-windows-gnu\\lib/{libstd-*,libpanic_unwind-*,libobject-*,libmemchr-*,libaddr2line-*,libgimli-*,libcfg_if-*,libwindows_link-*,librustc_demangle-*,libstd_detect-*,libhashbrown-*,librustc_std_workspace_alloc-*,libminiz_oxide-*,libadler2-*,libunwind-*,liblibc-*,librustc_std_workspace_core-*,liballoc-*,libcore-*,libcompiler_builtins-*}.rlib" "-Wl,-Bdynamic" "-lkernel32" "-lkernel32" "-lntdll" "-luserenv" "-lws2_32" "-ldbghelp" "-lsynchronization" "-lgcc_eh" "-l:libpthread.a" "-lmsvcrt" "-lmingwex" "-lmingw32" "-lgcc" "-lmsvcrt" "-lmingwex" "-luser32" "-lkernel32" "-Wl,--nxcompat" "-o" "C:\\Users\\lenanalebaobao\\Documents\\GitHub\\YMusicV4\\desktopRust\\target\\release\\build\\proc-macro2/e98b0d6c1fe83a17\\out\\build_script_build.exe" "-Wl,--gc-sections" "-Wl,--strip-debug" "-nodefaultlibs"
+  = note: some arguments are omitted. use `--verbose` to show all linker arguments
+  = note: Cannot create temporary file in C:\Windows\: Permission denied
+
+
+error: could not compile `httparse` (build script) due to 1 previous error
+error: could not compile `proc-macro2` (build script) due to 1 previous error
+error: linking with `x86_64-w64-mingw32-gcc` failed: exit code: 1
+  |
+  = note: "x86_64-w64-mingw32-gcc" "-fno-use-linker-plugin" "-Wl,--dynamicbase" "-Wl,--disable-auto-image-base" "-m64" "-Wl,--high-entropy-va" "C:\\Users\\lenanalebaobao\\Documents\\GitHub\\YMusicV4\\desktopRust\\target\\release\\build\\thiserror/28048a1f0ec726e7\\out\\rustcxq7cjK\\symbols.o" "<2 object files omitted>" "-Wl,-Bstatic" "<sysroot>\\lib\\rustlib\\x86_64-pc-windows-gnu\\lib/{libstd-*,libpanic_unwind-*,libobject-*,libmemchr-*,libaddr2line-*,libgimli-*,libcfg_if-*,libwindows_link-*,librustc_demangle-*,libstd_detect-*,libhashbrown-*,librustc_std_workspace_alloc-*,libminiz_oxide-*,libadler2-*,libunwind-*,liblibc-*,librustc_std_workspace_core-*,liballoc-*,libcore-*,libcompiler_builtins-*}.rlib" "-Wl,-Bdynamic" "-lkernel32" "-lkernel32" "-lntdll" "-luserenv" "-lws2_32" "-ldbghelp" "-lsynchronization" "-lgcc_eh" "-l:libpthread.a" "-lmsvcrt" "-lmingwex" "-lmingw32" "-lgcc" "-lmsvcrt" "-lmingwex" "-luser32" "-lkernel32" "-Wl,--nxcompat" "-o" "C:\\Users\\lenanalebaobao\\Documents\\GitHub\\YMusicV4\\desktopRust\\target\\release\\build\\thiserror/28048a1f0ec726e7\\out\\build_script_build.exe" "-Wl,--gc-sections" "-Wl,--strip-debug" "-nodefaultlibs"
+  = note: some arguments are omitted. use `--verbose` to show all linker arguments
+  = note: Cannot create temporary file in C:\Windows\: Permission denied
+
+
+error: linking with `x86_64-w64-mingw32-gcc` failed: exit code: 1
+  |
+  = note: "x86_64-w64-mingw32-gcc" "-fno-use-linker-plugin" "-Wl,--dynamicbase" "-Wl,--disable-auto-image-base" "-m64" "-Wl,--high-entropy-va" "C:\\Users\\lenanalebaobao\\Documents\\GitHub\\YMusicV4\\desktopRust\\target\\release\\build\\crossbeam-epoch/0ee760e21d34f7d1\\out\\rustceTyEb6\\symbols.o" "<2 object files omitted>" "-Wl,-Bstatic" "<sysroot>\\lib\\rustlib\\x86_64-pc-windows-gnu\\lib/{libstd-*,libpanic_unwind-*,libobject-*,libmemchr-*,libaddr2line-*,libgimli-*,libcfg_if-*,libwindows_link-*,librustc_demangle-*,libstd_detect-*,libhashbrown-*,librustc_std_workspace_alloc-*,libminiz_oxide-*,libadler2-*,libunwind-*,liblibc-*,librustc_std_workspace_core-*,liballoc-*,libcore-*,libcompiler_builtins-*}.rlib" "-Wl,-Bdynamic" "-lkernel32" "-lkernel32" "-lntdll" "-luserenv" "-lws2_32" "-ldbghelp" "-lsynchronization" "-lgcc_eh" "-l:libpthread.a" "-lmsvcrt" "-lmingwex" "-lmingw32" "-lgcc" "-lmsvcrt" "-lmingwex" "-luser32" "-lkernel32" "-Wl,--nxcompat" "-o" "C:\\Users\\lenanalebaobao\\Documents\\GitHub\\YMusicV4\\desktopRust\\target\\release\\build\\crossbeam-epoch/0ee760e21d34f7d1\\out\\build_script_build.exe" "-Wl,--gc-sections" "-Wl,--strip-debug" "-nodefaultlibs"
+  = note: some arguments are omitted. use `--verbose` to show all linker arguments
+  = note: Cannot create temporary file in C:\Windows\: Permission denied
+
+
+error: linking with `x86_64-w64-mingw32-gcc` failed: exit code: 1
+  |
+  = note: "x86_64-w64-mingw32-gcc" "-fno-use-linker-plugin" "-Wl,--dynamicbase" "-Wl,--disable-auto-image-base" "-m64" "-Wl,--high-entropy-va" "C:\\Users\\lenanalebaobao\\Documents\\GitHub\\YMusicV4\\desktopRust\\target\\release\\build\\zmij/641620e48de2264e\\out\\rustcREYLCv\\symbols.o" "<2 object files omitted>" "-Wl,-Bstatic" "<sysroot>\\lib\\rustlib\\x86_64-pc-windows-gnu\\lib/{libstd-*,libpanic_unwind-*,libobject-*,libmemchr-*,libaddr2line-*,libgimli-*,libcfg_if-*,libwindows_link-*,librustc_demangle-*,libstd_detect-*,libhashbrown-*,librustc_std_workspace_alloc-*,libminiz_oxide-*,libadler2-*,libunwind-*,liblibc-*,librustc_std_workspace_core-*,liballoc-*,libcore-*,libcompiler_builtins-*}.rlib" "-Wl,-Bdynamic" "-lkernel32" "-lkernel32" "-lntdll" "-luserenv" "-lws2_32" "-ldbghelp" "-lsynchronization" "-lgcc_eh" "-l:libpthread.a" "-lmsvcrt" "-lmingwex" "-lmingw32" "-lgcc" "-lmsvcrt" "-lmingwex" "-luser32" "-lkernel32" "-Wl,--nxcompat" "-o" "C:\\Users\\lenanalebaobao\\Documents\\GitHub\\YMusicV4\\desktopRust\\target\\release\\build\\zmij/641620e48de2264e\\out\\build_script_build.exe" "-Wl,--gc-sections" "-Wl,--strip-debug" "-nodefaultlibs"
+  = note: some arguments are omitted. use `--verbose` to show all linker arguments
+  = note: Cannot create temporary file in C:\Windows\: Permission denied
+
+
+error: linking with `x86_64-w64-mingw32-gcc` failed: exit code: 1
+  |
+  = note: "x86_64-w64-mingw32-gcc" "-fno-use-linker-plugin" "-Wl,--dynamicbase" "-Wl,--disable-auto-image-base" "-m64" "-Wl,--high-entropy-va" "C:\\Users\\lenanalebaobao\\Documents\\GitHub\\YMusicV4\\desktopRust\\target\\release\\build\\serde_json/ef272781c2ec00a1\\out\\rustcW3l8em\\symbols.o" "<2 object files omitted>" "-Wl,-Bstatic" "<sysroot>\\lib\\rustlib\\x86_64-pc-windows-gnu\\lib/{libstd-*,libpanic_unwind-*,libobject-*,libmemchr-*,libaddr2line-*,libgimli-*,libcfg_if-*,libwindows_link-*,librustc_demangle-*,libstd_detect-*,libhashbrown-*,librustc_std_workspace_alloc-*,libminiz_oxide-*,libadler2-*,libunwind-*,liblibc-*,librustc_std_workspace_core-*,liballoc-*,libcore-*,libcompiler_builtins-*}.rlib" "-Wl,-Bdynamic" "-lkernel32" "-lkernel32" "-lntdll" "-luserenv" "-lws2_32" "-ldbghelp" "-lsynchronization" "-lgcc_eh" "-l:libpthread.a" "-lmsvcrt" "-lmingwex" "-lmingw32" "-lgcc" "-lmsvcrt" "-lmingwex" "-luser32" "-lkernel32" "-Wl,--nxcompat" "-o" "C:\\Users\\lenanalebaobao\\Documents\\GitHub\\YMusicV4\\desktopRust\\target\\release\\build\\serde_json/ef272781c2ec00a1\\out\\build_script_build.exe" "-Wl,--gc-sections" "-Wl,--strip-debug" "-nodefaultlibs"
+  = note: some arguments are omitted. use `--verbose` to show all linker arguments
+  = note: Cannot create temporary file in C:\Windows\: Permission denied
+
+
+error: could not compile `thiserror` (build script) due to 1 previous error
+error: could not compile `crossbeam-epoch` (build script) due to 1 previous error
+error: dlltool could not create import library with C:\msys64\ucrt64\bin\dlltool.exe -d C:\Users\lenanalebaobao\Documents\GitHub\YMusicV4\desktopRust\target\release\build\windows-result/890759159dd480f6\out\rustcRZVedj\kernel32.dll_imports.def -D kernel32.dll -l C:\Users\lenanalebaobao\Documents\GitHub\YMusicV4\desktopRust\target\release\build\windows-result/890759159dd480f6\out\rustcRZVedj\kernel32.dll_imports.lib -m i386:x86-64 -f --64 --no-leading-underscore --temp-prefix kernel32.dll:
+
+       Cannot create temporary file in C:\Windows\: Permission denied␍
+
+
+error: could not compile `zmij` (build script) due to 1 previous error
+error: could not compile `serde_json` (build script) due to 1 previous error
+error: linking with `x86_64-w64-mingw32-gcc` failed: exit code: 1
+  |
+  = note: "x86_64-w64-mingw32-gcc" "-fno-use-linker-plugin" "-Wl,--dynamicbase" "-Wl,--disable-auto-image-base" "-m64" "-Wl,--high-entropy-va" "C:\\Users\\lenanalebaobao\\Documents\\GitHub\\YMusicV4\\desktopRust\\target\\release\\build\\zerocopy/410f639aabea06f3\\out\\rustc8VsEus\\symbols.o" "<3 object files omitted>" "-Wl,-Bstatic" "<sysroot>\\lib\\rustlib\\x86_64-pc-windows-gnu\\lib/{libstd-*,libpanic_unwind-*,libobject-*,libmemchr-*,libaddr2line-*,libgimli-*,libcfg_if-*,libwindows_link-*,librustc_demangle-*,libstd_detect-*,libhashbrown-*,librustc_std_workspace_alloc-*,libminiz_oxide-*,libadler2-*,libunwind-*,liblibc-*,librustc_std_workspace_core-*,liballoc-*,libcore-*,libcompiler_builtins-*}.rlib" "-Wl,-Bdynamic" "-lkernel32" "-lkernel32" "-lntdll" "-luserenv" "-lws2_32" "-ldbghelp" "-lsynchronization" "-lgcc_eh" "-l:libpthread.a" "-lmsvcrt" "-lmingwex" "-lmingw32" "-lgcc" "-lmsvcrt" "-lmingwex" "-luser32" "-lkernel32" "-Wl,--nxcompat" "-o" "C:\\Users\\lenanalebaobao\\Documents\\GitHub\\YMusicV4\\desktopRust\\target\\release\\build\\zerocopy/410f639aabea06f3\\out\\build_script_build.exe" "-Wl,--gc-sections" "-Wl,--strip-debug" "-nodefaultlibs"
+  = note: some arguments are omitted. use `--verbose` to show all linker arguments
+  = note: Cannot create temporary file in C:\Windows\: Permission denied
+
+
+error: could not compile `windows-result` (lib) due to 1 previous error
+error: linking with `x86_64-w64-mingw32-gcc` failed: exit code: 1
+  |
+  = note: "x86_64-w64-mingw32-gcc" "-fno-use-linker-plugin" "-Wl,--dynamicbase" "-Wl,--disable-auto-image-base" "-m64" "-Wl,--high-entropy-va" "C:\\Users\\lenanalebaobao\\Documents\\GitHub\\YMusicV4\\desktopRust\\target\\release\\build\\parking_lot_core/04d08e52fa9af187\\out\\rustcg2zFBQ\\symbols.o" "<2 object files omitted>" "-Wl,-Bstatic" "<sysroot>\\lib\\rustlib\\x86_64-pc-windows-gnu\\lib/{libstd-*,libpanic_unwind-*,libobject-*,libmemchr-*,libaddr2line-*,libgimli-*,libcfg_if-*,libwindows_link-*,librustc_demangle-*,libstd_detect-*,libhashbrown-*,librustc_std_workspace_alloc-*,libminiz_oxide-*,libadler2-*,libunwind-*,liblibc-*,librustc_std_workspace_core-*,liballoc-*,libcore-*,libcompiler_builtins-*}.rlib" "-Wl,-Bdynamic" "-lkernel32" "-lkernel32" "-lntdll" "-luserenv" "-lws2_32" "-ldbghelp" "-lsynchronization" "-lgcc_eh" "-l:libpthread.a" "-lmsvcrt" "-lmingwex" "-lmingw32" "-lgcc" "-lmsvcrt" "-lmingwex" "-luser32" "-lkernel32" "-Wl,--nxcompat" "-o" "C:\\Users\\lenanalebaobao\\Documents\\GitHub\\YMusicV4\\desktopRust\\target\\release\\build\\parking_lot_core/04d08e52fa9af187\\out\\build_script_build.exe" "-Wl,--gc-sections" "-Wl,--strip-debug" "-nodefaultlibs"
+  = note: some arguments are omitted. use `--verbose` to show all linker arguments
+  = note: Cannot create temporary file in C:\Windows\: Permission denied
+
+
+error: could not compile `zerocopy` (build script) due to 1 previous error
+error: linking with `x86_64-w64-mingw32-gcc` failed: exit code: 1
+  |
+  = note: "x86_64-w64-mingw32-gcc" "-Wl,C:\\Users\\lenanalebaobao\\Documents\\GitHub\\YMusicV4\\desktopRust\\target\\release\\build\\multiversion_no_op/4014df4a61f8523f\\out\\rustcHgQmqS\\list.def" "-fno-use-linker-plugin" "-Wl,--dynamicbase" "-Wl,--disable-auto-image-base" "-m64" "-Wl,--high-entropy-va" "C:\\Users\\lenanalebaobao\\Documents\\GitHub\\YMusicV4\\desktopRust\\target\\release\\build\\multiversion_no_op/4014df4a61f8523f\\out\\rustcHgQmqS\\symbols.o" "<1 object files omitted>" "C:\\Users\\lenanalebaobao\\Documents\\GitHub\\YMusicV4\\desktopRust\\target\\release\\build\\multiversion_no_op/4014df4a61f8523f\\out\\rustcHgQmqS\\rmeta.o" "<1 object files omitted>" "-Wl,-Bstatic" "<sysroot>\\lib\\rustlib\\x86_64-pc-windows-gnu\\lib/{libproc_macro-*,librustc_literal_escaper-*,libstd-*,libpanic_unwind-*,libobject-*,libmemchr-*,libaddr2line-*,libgimli-*,libcfg_if-*,libwindows_link-*,librustc_demangle-*,libstd_detect-*,libhashbrown-*,librustc_std_workspace_alloc-*,libminiz_oxide-*,libadler2-*,libunwind-*,liblibc-*,librustc_std_workspace_core-*,liballoc-*,libcore-*,libcompiler_builtins-*}.rlib" "-Wl,-Bdynamic" "-lkernel32" "-lkernel32" "-lntdll" "-luserenv" "-lws2_32" "-ldbghelp" "-lsynchronization" "-lgcc_eh" "-l:libpthread.a" "-lmsvcrt" "-lmingwex" "-lmingw32" "-lgcc" "-lmsvcrt" "-lmingwex" "-luser32" "-lkernel32" "-Wl,--nxcompat" "-o" "C:\\Users\\lenanalebaobao\\Documents\\GitHub\\YMusicV4\\desktopRust\\target\\release\\build\\multiversion_no_op/4014df4a61f8523f\\out\\multiversion_no_op-4014df4a61f8523f.dll" "-Wl,--gc-sections" "-shared" "-Wl,--out-implib=C:\\Users\\lenanalebaobao\\Documents\\GitHub\\YMusicV4\\desktopRust\\target\\release\\build\\multiversion_no_op/4014df4a61f8523f\\out\\libmultiversion_no_op-4014df4a61f8523f.dll.a" "-Wl,--strip-debug" "-nodefaultlibs"
+  = note: some arguments are omitted. use `--verbose` to show all linker arguments
+  = note: Cannot create temporary file in C:\Windows\: Permission denied
+
+
+error: linking with `x86_64-w64-mingw32-gcc` failed: exit code: 1
+  |
+  = note: "x86_64-w64-mingw32-gcc" "-fno-use-linker-plugin" "-Wl,--dynamicbase" "-Wl,--disable-auto-image-base" "-m64" "-Wl,--high-entropy-va" "C:\\Users\\lenanalebaobao\\Documents\\GitHub\\YMusicV4\\desktopRust\\target\\release\\build\\aws-lc-rs/6d518603c1e96cd9\\out\\rustc3go3uZ\\symbols.o" "<2 object files omitted>" "-Wl,-Bstatic" "<sysroot>\\lib\\rustlib\\x86_64-pc-windows-gnu\\lib/{libstd-*,libpanic_unwind-*,libobject-*,libmemchr-*,libaddr2line-*,libgimli-*,libcfg_if-*,libwindows_link-*,librustc_demangle-*,libstd_detect-*,libhashbrown-*,librustc_std_workspace_alloc-*,libminiz_oxide-*,libadler2-*,libunwind-*,liblibc-*,librustc_std_workspace_core-*,liballoc-*,libcore-*,libcompiler_builtins-*}.rlib" "-Wl,-Bdynamic" "-lkernel32" "-lkernel32" "-lntdll" "-luserenv" "-lws2_32" "-ldbghelp" "-lsynchronization" "-lgcc_eh" "-l:libpthread.a" "-lmsvcrt" "-lmingwex" "-lmingw32" "-lgcc" "-lmsvcrt" "-lmingwex" "-luser32" "-lkernel32" "-Wl,--nxcompat" "-o" "C:\\Users\\lenanalebaobao\\Documents\\GitHub\\YMusicV4\\desktopRust\\target\\release\\build\\aws-lc-rs/6d518603c1e96cd9\\out\\build_script_build.exe" "-Wl,--gc-sections" "-Wl,--strip-debug" "-nodefaultlibs"
+  = note: some arguments are omitted. use `--verbose` to show all linker arguments
+  = note: Cannot create temporary file in C:\Windows\: Permission denied
+
+
+error: could not compile `parking_lot_core` (build script) due to 1 previous error
+error: could not compile `multiversion_no_op` (lib) due to 1 previous error
+error: could not compile `aws-lc-rs` (build script) due to 1 previous error
+error: linking with `x86_64-w64-mingw32-gcc` failed: exit code: 1
+  |
+  = note: "x86_64-w64-mingw32-gcc" "-fno-use-linker-plugin" "-Wl,--dynamicbase" "-Wl,--disable-auto-image-base" "-m64" "-Wl,--high-entropy-va" "C:\\Users\\lenanalebaobao\\Documents\\GitHub\\YMusicV4\\desktopRust\\target\\release\\build\\getrandom/e0cbb00352f41a80\\out\\rustcOQYHk4\\symbols.o" "<2 object files omitted>" "-Wl,-Bstatic" "<sysroot>\\lib\\rustlib\\x86_64-pc-windows-gnu\\lib/{libstd-*,libpanic_unwind-*,libobject-*,libmemchr-*,libaddr2line-*,libgimli-*,libcfg_if-*,libwindows_link-*,librustc_demangle-*,libstd_detect-*,libhashbrown-*,librustc_std_workspace_alloc-*,libminiz_oxide-*,libadler2-*,libunwind-*,liblibc-*,librustc_std_workspace_core-*,liballoc-*,libcore-*,libcompiler_builtins-*}.rlib" "-Wl,-Bdynamic" "-lkernel32" "-lkernel32" "-lntdll" "-luserenv" "-lws2_32" "-ldbghelp" "-lsynchronization" "-lgcc_eh" "-l:libpthread.a" "-lmsvcrt" "-lmingwex" "-lmingw32" "-lgcc" "-lmsvcrt" "-lmingwex" "-luser32" "-lkernel32" "-Wl,--nxcompat" "-o" "C:\\Users\\lenanalebaobao\\Documents\\GitHub\\YMusicV4\\desktopRust\\target\\release\\build\\getrandom/e0cbb00352f41a80\\out\\build_script_build.exe" "-Wl,--gc-sections" "-Wl,--strip-debug" "-nodefaultlibs"
+  = note: some arguments are omitted. use `--verbose` to show all linker arguments
+  = note: Cannot create temporary file in C:\Windows\: Permission denied
+
+
+error: linking with `x86_64-w64-mingw32-gcc` failed: exit code: 1
+  |
+  = note: "x86_64-w64-mingw32-gcc" "-fno-use-linker-plugin" "-Wl,--dynamicbase" "-Wl,--disable-auto-image-base" "-m64" "-Wl,--high-entropy-va" "C:\\Users\\lenanalebaobao\\Documents\\GitHub\\YMusicV4\\desktopRust\\target\\release\\build\\serde_core/f860c6891fcb94e5\\out\\rustc4MlLnk\\symbols.o" "<2 object files omitted>" "-Wl,-Bstatic" "<sysroot>\\lib\\rustlib\\x86_64-pc-windows-gnu\\lib/{libstd-*,libpanic_unwind-*,libobject-*,libmemchr-*,libaddr2line-*,libgimli-*,libcfg_if-*,libwindows_link-*,librustc_demangle-*,libstd_detect-*,libhashbrown-*,librustc_std_workspace_alloc-*,libminiz_oxide-*,libadler2-*,libunwind-*,liblibc-*,librustc_std_workspace_core-*,liballoc-*,libcore-*,libcompiler_builtins-*}.rlib" "-Wl,-Bdynamic" "-lkernel32" "-lkernel32" "-lntdll" "-luserenv" "-lws2_32" "-ldbghelp" "-lsynchronization" "-lgcc_eh" "-l:libpthread.a" "-lmsvcrt" "-lmingwex" "-lmingw32" "-lgcc" "-lmsvcrt" "-lmingwex" "-luser32" "-lkernel32" "-Wl,--nxcompat" "-o" "C:\\Users\\lenanalebaobao\\Documents\\GitHub\\YMusicV4\\desktopRust\\target\\release\\build\\serde_core/f860c6891fcb94e5\\out\\build_script_build.exe" "-Wl,--gc-sections" "-Wl,--strip-debug" "-nodefaultlibs"
+  = note: some arguments are omitted. use `--verbose` to show all linker arguments
+  = note: Cannot create temporary file in C:\Windows\: Permission denied
+
+
+error: linking with `x86_64-w64-mingw32-gcc` failed: exit code: 1
+  |
+  = note: "x86_64-w64-mingw32-gcc" "-fno-use-linker-plugin" "-Wl,--dynamicbase" "-Wl,--disable-auto-image-base" "-m64" "-Wl,--high-entropy-va" "C:\\Users\\lenanalebaobao\\Documents\\GitHub\\YMusicV4\\desktopRust\\target\\release\\build\\serde/23c5ddcc4b6dd6d4\\out\\rustcUx1kID\\symbols.o" "<2 object files omitted>" "-Wl,-Bstatic" "<sysroot>\\lib\\rustlib\\x86_64-pc-windows-gnu\\lib/{libstd-*,libpanic_unwind-*,libobject-*,libmemchr-*,libaddr2line-*,libgimli-*,libcfg_if-*,libwindows_link-*,librustc_demangle-*,libstd_detect-*,libhashbrown-*,librustc_std_workspace_alloc-*,libminiz_oxide-*,libadler2-*,libunwind-*,liblibc-*,librustc_std_workspace_core-*,liballoc-*,libcore-*,libcompiler_builtins-*}.rlib" "-Wl,-Bdynamic" "-lkernel32" "-lkernel32" "-lntdll" "-luserenv" "-lws2_32" "-ldbghelp" "-lsynchronization" "-lgcc_eh" "-l:libpthread.a" "-lmsvcrt" "-lmingwex" "-lmingw32" "-lgcc" "-lmsvcrt" "-lmingwex" "-luser32" "-lkernel32" "-Wl,--nxcompat" "-o" "C:\\Users\\lenanalebaobao\\Documents\\GitHub\\YMusicV4\\desktopRust\\target\\release\\build\\serde/23c5ddcc4b6dd6d4\\out\\build_script_build.exe" "-Wl,--gc-sections" "-Wl,--strip-debug" "-nodefaultlibs"
+  = note: some arguments are omitted. use `--verbose` to show all linker arguments
+  = note: Cannot create temporary file in C:\Windows\: Permission denied
+
+
+error: linking with `x86_64-w64-mingw32-gcc` failed: exit code: 1
+  |
+  = note: "x86_64-w64-mingw32-gcc" "-fno-use-linker-plugin" "-Wl,--dynamicbase" "-Wl,--disable-auto-image-base" "-m64" "-Wl,--high-entropy-va" "C:\\Users\\lenanalebaobao\\Documents\\GitHub\\YMusicV4\\desktopRust\\target\\release\\build\\generic-array/f2956ef3ff4af7a8\\out\\rustcbxBcxq\\symbols.o" "<2 object files omitted>" "-Wl,-Bstatic" "C:\\Users\\lenanalebaobao\\Documents\\GitHub\\YMusicV4\\desktopRust\\target\\release\\build\\version_check\\8de39eec7acce359\\out/libversion_check-8de39eec7acce359.rlib" "<sysroot>\\lib\\rustlib\\x86_64-pc-windows-gnu\\lib/{libstd-*,libpanic_unwind-*,libobject-*,libmemchr-*,libaddr2line-*,libgimli-*,libcfg_if-*,libwindows_link-*,librustc_demangle-*,libstd_detect-*,libhashbrown-*,librustc_std_workspace_alloc-*,libminiz_oxide-*,libadler2-*,libunwind-*,liblibc-*,librustc_std_workspace_core-*,liballoc-*,libcore-*,libcompiler_builtins-*}.rlib" "-Wl,-Bdynamic" "-lkernel32" "-lkernel32" "-lntdll" "-luserenv" "-lws2_32" "-ldbghelp" "-lsynchronization" "-lgcc_eh" "-l:libpthread.a" "-lmsvcrt" "-lmingwex" "-lmingw32" "-lgcc" "-lmsvcrt" "-lmingwex" "-luser32" "-lkernel32" "-Wl,--nxcompat" "-o" "C:\\Users\\lenanalebaobao\\Documents\\GitHub\\YMusicV4\\desktopRust\\target\\release\\build\\generic-array/f2956ef3ff4af7a8\\out\\build_script_build.exe" "-Wl,--gc-sections" "-Wl,--strip-debug" "-nodefaultlibs"
+  = note: some arguments are omitted. use `--verbose` to show all linker arguments
+  = note: Cannot create temporary file in C:\Windows\: Permission denied
+
+
+error: could not compile `getrandom` (build script) due to 1 previous error
+error: linking with `x86_64-w64-mingw32-gcc` failed: exit code: 1
+  |
+  = note: "x86_64-w64-mingw32-gcc" "-fno-use-linker-plugin" "-Wl,--dynamicbase" "-Wl,--disable-auto-image-base" "-m64" "-Wl,--high-entropy-va" "C:\\Users\\lenanalebaobao\\Documents\\GitHub\\YMusicV4\\desktopRust\\target\\release\\build\\quote/3ceb6b7d00e400ab\\out\\rustcojHmvX\\symbols.o" "<2 object files omitted>" "-Wl,-Bstatic" "<sysroot>\\lib\\rustlib\\x86_64-pc-windows-gnu\\lib/{libstd-*,libpanic_unwind-*,libobject-*,libmemchr-*,libaddr2line-*,libgimli-*,libcfg_if-*,libwindows_link-*,librustc_demangle-*,libstd_detect-*,libhashbrown-*,librustc_std_workspace_alloc-*,libminiz_oxide-*,libadler2-*,libunwind-*,liblibc-*,librustc_std_workspace_core-*,liballoc-*,libcore-*,libcompiler_builtins-*}.rlib" "-Wl,-Bdynamic" "-lkernel32" "-lkernel32" "-lntdll" "-luserenv" "-lws2_32" "-ldbghelp" "-lsynchronization" "-lgcc_eh" "-l:libpthread.a" "-lmsvcrt" "-lmingwex" "-lmingw32" "-lgcc" "-lmsvcrt" "-lmingwex" "-luser32" "-lkernel32" "-Wl,--nxcompat" "-o" "C:\\Users\\lenanalebaobao\\Documents\\GitHub\\YMusicV4\\desktopRust\\target\\release\\build\\quote/3ceb6b7d00e400ab\\out\\build_script_build.exe" "-Wl,--gc-sections" "-Wl,--strip-debug" "-nodefaultlibs"
+  = note: some arguments are omitted. use `--verbose` to show all linker arguments
+  = note: Cannot create temporary file in C:\Windows\: Permission denied
+
+
+error: could not compile `serde_core` (build script) due to 1 previous error
+error: linking with `x86_64-w64-mingw32-gcc` failed: exit code: 1
+  |
+  = note: "x86_64-w64-mingw32-gcc" "-fno-use-linker-plugin" "-Wl,--dynamicbase" "-Wl,--disable-auto-image-base" "-m64" "-Wl,--high-entropy-va" "C:\\Users\\lenanalebaobao\\Documents\\GitHub\\YMusicV4\\desktopRust\\target\\release\\build\\crossbeam-utils/d68038aa6e150808\\out\\rustcYcRfI1\\symbols.o" "<2 object files omitted>" "-Wl,-Bstatic" "<sysroot>\\lib\\rustlib\\x86_64-pc-windows-gnu\\lib/{libstd-*,libpanic_unwind-*,libobject-*,libmemchr-*,libaddr2line-*,libgimli-*,libcfg_if-*,libwindows_link-*,librustc_demangle-*,libstd_detect-*,libhashbrown-*,librustc_std_workspace_alloc-*,libminiz_oxide-*,libadler2-*,libunwind-*,liblibc-*,librustc_std_workspace_core-*,liballoc-*,libcore-*,libcompiler_builtins-*}.rlib" "-Wl,-Bdynamic" "-lkernel32" "-lkernel32" "-lntdll" "-luserenv" "-lws2_32" "-ldbghelp" "-lsynchronization" "-lgcc_eh" "-l:libpthread.a" "-lmsvcrt" "-lmingwex" "-lmingw32" "-lgcc" "-lmsvcrt" "-lmingwex" "-luser32" "-lkernel32" "-Wl,--nxcompat" "-o" "C:\\Users\\lenanalebaobao\\Documents\\GitHub\\YMusicV4\\desktopRust\\target\\release\\build\\crossbeam-utils/d68038aa6e150808\\out\\build_script_build.exe" "-Wl,--gc-sections" "-Wl,--strip-debug" "-nodefaultlibs"
+  = note: some arguments are omitted. use `--verbose` to show all linker arguments
+  = note: Cannot create temporary file in C:\Windows\: Permission denied
+
+
+error: could not compile `generic-array` (build script) due to 1 previous error
+error: linking with `x86_64-w64-mingw32-gcc` failed: exit code: 1
+  |
+  = note: "x86_64-w64-mingw32-gcc" "-fno-use-linker-plugin" "-Wl,--dynamicbase" "-Wl,--disable-auto-image-base" "-m64" "-Wl,--high-entropy-va" "C:\\Users\\lenanalebaobao\\Documents\\GitHub\\YMusicV4\\desktopRust\\target\\release\\build\\crc32fast/1641597a7c9953f4\\out\\rustcCe89e5\\symbols.o" "<2 object files omitted>" "-Wl,-Bstatic" "<sysroot>\\lib\\rustlib\\x86_64-pc-windows-gnu\\lib/{libstd-*,libpanic_unwind-*,libobject-*,libmemchr-*,libaddr2line-*,libgimli-*,libcfg_if-*,libwindows_link-*,librustc_demangle-*,libstd_detect-*,libhashbrown-*,librustc_std_workspace_alloc-*,libminiz_oxide-*,libadler2-*,libunwind-*,liblibc-*,librustc_std_workspace_core-*,liballoc-*,libcore-*,libcompiler_builtins-*}.rlib" "-Wl,-Bdynamic" "-lkernel32" "-lkernel32" "-lntdll" "-luserenv" "-lws2_32" "-ldbghelp" "-lsynchronization" "-lgcc_eh" "-l:libpthread.a" "-lmsvcrt" "-lmingwex" "-lmingw32" "-lgcc" "-lmsvcrt" "-lmingwex" "-luser32" "-lkernel32" "-Wl,--nxcompat" "-o" "C:\\Users\\lenanalebaobao\\Documents\\GitHub\\YMusicV4\\desktopRust\\target\\release\\build\\crc32fast/1641597a7c9953f4\\out\\build_script_build.exe" "-Wl,--gc-sections" "-Wl,--strip-debug" "-nodefaultlibs"
+  = note: some arguments are omitted. use `--verbose` to show all linker arguments
+  = note: Cannot create temporary file in C:\Windows\: Permission denied
+
+
+error: could not compile `serde` (build script) due to 1 previous error
+error: could not compile `quote` (build script) due to 1 previous error
+error: could not compile `crossbeam-utils` (build script) due to 1 previous error
+error: could not compile `crc32fast` (build script) due to 1 previous error
+error: linking with `x86_64-w64-mingw32-gcc` failed: exit code: 1
+  |
+  = note: "x86_64-w64-mingw32-gcc" "-fno-use-linker-plugin" "-Wl,--dynamicbase" "-Wl,--disable-auto-image-base" "-m64" "-Wl,--high-entropy-va" "C:\\Users\\lenanalebaobao\\Documents\\GitHub\\YMusicV4\\desktopRust\\target\\release\\build\\icu_normalizer_data/21235f9df239846b\\out\\rustc6wkW7q\\symbols.o" "<2 object files omitted>" "-Wl,-Bstatic" "<sysroot>\\lib\\rustlib\\x86_64-pc-windows-gnu\\lib/{libstd-*,libpanic_unwind-*,libobject-*,libmemchr-*,libaddr2line-*,libgimli-*,libcfg_if-*,libwindows_link-*,librustc_demangle-*,libstd_detect-*,libhashbrown-*,librustc_std_workspace_alloc-*,libminiz_oxide-*,libadler2-*,libunwind-*,liblibc-*,librustc_std_workspace_core-*,liballoc-*,libcore-*,libcompiler_builtins-*}.rlib" "-Wl,-Bdynamic" "-lkernel32" "-lkernel32" "-lntdll" "-luserenv" "-lws2_32" "-ldbghelp" "-lsynchronization" "-lgcc_eh" "-l:libpthread.a" "-lmsvcrt" "-lmingwex" "-lmingw32" "-lgcc" "-lmsvcrt" "-lmingwex" "-luser32" "-lkernel32" "-Wl,--nxcompat" "-o" "C:\\Users\\lenanalebaobao\\Documents\\GitHub\\YMusicV4\\desktopRust\\target\\release\\build\\icu_normalizer_data/21235f9df239846b\\out\\build_script_build.exe" "-Wl,--gc-sections" "-Wl,--strip-debug" "-nodefaultlibs"
+  = note: some arguments are omitted. use `--verbose` to show all linker arguments
+  = note: Cannot create temporary file in C:\Windows\: Permission denied
+
+
+error: linking with `x86_64-w64-mingw32-gcc` failed: exit code: 1
+  |
+  = note: "x86_64-w64-mingw32-gcc" "-fno-use-linker-plugin" "-Wl,--dynamicbase" "-Wl,--disable-auto-image-base" "-m64" "-Wl,--high-entropy-va" "C:\\Users\\lenanalebaobao\\Documents\\GitHub\\YMusicV4\\desktopRust\\target\\release\\build\\slotmap/c5f42e24e9023c3a\\out\\rustc8q02dY\\symbols.o" "<2 object files omitted>" "-Wl,-Bstatic" "C:\\Users\\lenanalebaobao\\Documents\\GitHub\\YMusicV4\\desktopRust\\target\\release\\build\\version_check\\8de39eec7acce359\\out/libversion_check-8de39eec7acce359.rlib" "<sysroot>\\lib\\rustlib\\x86_64-pc-windows-gnu\\lib/{libstd-*,libpanic_unwind-*,libobject-*,libmemchr-*,libaddr2line-*,libgimli-*,libcfg_if-*,libwindows_link-*,librustc_demangle-*,libstd_detect-*,libhashbrown-*,librustc_std_workspace_alloc-*,libminiz_oxide-*,libadler2-*,libunwind-*,liblibc-*,librustc_std_workspace_core-*,liballoc-*,libcore-*,libcompiler_builtins-*}.rlib" "-Wl,-Bdynamic" "-lkernel32" "-lkernel32" "-lntdll" "-luserenv" "-lws2_32" "-ldbghelp" "-lsynchronization" "-lgcc_eh" "-l:libpthread.a" "-lmsvcrt" "-lmingwex" "-lmingw32" "-lgcc" "-lmsvcrt" "-lmingwex" "-luser32" "-lkernel32" "-Wl,--nxcompat" "-o" "C:\\Users\\lenanalebaobao\\Documents\\GitHub\\YMusicV4\\desktopRust\\target\\release\\build\\slotmap/c5f42e24e9023c3a\\out\\build_script_build.exe" "-Wl,--gc-sections" "-Wl,--strip-debug" "-nodefaultlibs"
+  = note: some arguments are omitted. use `--verbose` to show all linker arguments
+  = note: Cannot create temporary file in C:\Windows\: Permission denied
+
+
+error: could not compile `slotmap` (build script) due to 1 previous error
+error: could not compile `icu_normalizer_data` (build script) due to 1 previous error
+error: linking with `x86_64-w64-mingw32-gcc` failed: exit code: 1
+  |
+  = note: "x86_64-w64-mingw32-gcc" "-fno-use-linker-plugin" "-Wl,--dynamicbase" "-Wl,--disable-auto-image-base" "-m64" "-Wl,--high-entropy-va" "C:\\Users\\lenanalebaobao\\Documents\\GitHub\\YMusicV4\\desktopRust\\target\\release\\build\\libc/8337c1ccd23e7745\\out\\rustcxTwE15\\symbols.o" "<3 object files omitted>" "-Wl,-Bstatic" "<sysroot>\\lib\\rustlib\\x86_64-pc-windows-gnu\\lib/{libstd-*,libpanic_unwind-*,libobject-*,libmemchr-*,libaddr2line-*,libgimli-*,libcfg_if-*,libwindows_link-*,librustc_demangle-*,libstd_detect-*,libhashbrown-*,librustc_std_workspace_alloc-*,libminiz_oxide-*,libadler2-*,libunwind-*,liblibc-*,librustc_std_workspace_core-*,liballoc-*,libcore-*,libcompiler_builtins-*}.rlib" "-Wl,-Bdynamic" "-lkernel32" "-lkernel32" "-lntdll" "-luserenv" "-lws2_32" "-ldbghelp" "-lsynchronization" "-lgcc_eh" "-l:libpthread.a" "-lmsvcrt" "-lmingwex" "-lmingw32" "-lgcc" "-lmsvcrt" "-lmingwex" "-luser32" "-lkernel32" "-Wl,--nxcompat" "-o" "C:\\Users\\lenanalebaobao\\Documents\\GitHub\\YMusicV4\\desktopRust\\target\\release\\build\\libc/8337c1ccd23e7745\\out\\build_script_build.exe" "-Wl,--gc-sections" "-Wl,--strip-debug" "-nodefaultlibs"
+  = note: some arguments are omitted. use `--verbose` to show all linker arguments
+  = note: Cannot create temporary file in C:\Windows\: Permission denied
+
+
+error: could not compile `libc` (build script) due to 1 previous error
+error: linking with `x86_64-w64-mingw32-gcc` failed: exit code: 1
+  |
+  = note: "x86_64-w64-mingw32-gcc" "-fno-use-linker-plugin" "-Wl,--dynamicbase" "-Wl,--disable-auto-image-base" "-m64" "-Wl,--high-entropy-va" "C:\\Users\\lenanalebaobao\\Documents\\GitHub\\YMusicV4\\desktopRust\\target\\release\\build\\rustversion/35a9d915068f2f5b\\out\\rustc6BmunW\\symbols.o" "<2 object files omitted>" "-Wl,-Bstatic" "<sysroot>\\lib\\rustlib\\x86_64-pc-windows-gnu\\lib/{libstd-*,libpanic_unwind-*,libobject-*,libmemchr-*,libaddr2line-*,libgimli-*,libcfg_if-*,libwindows_link-*,librustc_demangle-*,libstd_detect-*,libhashbrown-*,librustc_std_workspace_alloc-*,libminiz_oxide-*,libadler2-*,libunwind-*,liblibc-*,librustc_std_workspace_core-*,liballoc-*,libcore-*,libcompiler_builtins-*}.rlib" "-Wl,-Bdynamic" "-lkernel32" "-lkernel32" "-lntdll" "-luserenv" "-lws2_32" "-ldbghelp" "-lsynchronization" "-lgcc_eh" "-l:libpthread.a" "-lmsvcrt" "-lmingwex" "-lmingw32" "-lgcc" "-lmsvcrt" "-lmingwex" "-luser32" "-lkernel32" "-Wl,--nxcompat" "-o" "C:\\Users\\lenanalebaobao\\Documents\\GitHub\\YMusicV4\\desktopRust\\target\\release\\build\\rustversion/35a9d915068f2f5b\\out\\build_script_build.exe" "-Wl,--gc-sections" "-Wl,--strip-debug" "-nodefaultlibs"
+  = note: some arguments are omitted. use `--verbose` to show all linker arguments
+  = note: Cannot create temporary file in C:\Windows\: Permission denied
+
+
+error: could not compile `rustversion` (build script) due to 1 previous error
+error: linking with `x86_64-w64-mingw32-gcc` failed: exit code: 1
+  |
+  = note: "x86_64-w64-mingw32-gcc" "-fno-use-linker-plugin" "-Wl,--dynamicbase" "-Wl,--disable-auto-image-base" "-m64" "-Wl,--high-entropy-va" "C:\\Users\\lenanalebaobao\\Documents\\GitHub\\YMusicV4\\desktopRust\\target\\release\\build\\rustls/c34ab2df39986a4a\\out\\rustcPgeF6Y\\symbols.o" "<2 object files omitted>" "-Wl,-Bstatic" "<sysroot>\\lib\\rustlib\\x86_64-pc-windows-gnu\\lib/{libstd-*,libpanic_unwind-*,libobject-*,libmemchr-*,libaddr2line-*,libgimli-*,libcfg_if-*,libwindows_link-*,librustc_demangle-*,libstd_detect-*,libhashbrown-*,librustc_std_workspace_alloc-*,libminiz_oxide-*,libadler2-*,libunwind-*,liblibc-*,librustc_std_workspace_core-*,liballoc-*,libcore-*,libcompiler_builtins-*}.rlib" "-Wl,-Bdynamic" "-lkernel32" "-lkernel32" "-lntdll" "-luserenv" "-lws2_32" "-ldbghelp" "-lsynchronization" "-lgcc_eh" "-l:libpthread.a" "-lmsvcrt" "-lmingwex" "-lmingw32" "-lgcc" "-lmsvcrt" "-lmingwex" "-luser32" "-lkernel32" "-Wl,--nxcompat" "-o" "C:\\Users\\lenanalebaobao\\Documents\\GitHub\\YMusicV4\\desktopRust\\target\\release\\build\\rustls/c34ab2df39986a4a\\out\\build_script_build.exe" "-Wl,--gc-sections" "-Wl,--strip-debug" "-nodefaultlibs"
+  = note: some arguments are omitted. use `--verbose` to show all linker arguments
+  = note: Cannot create temporary file in C:\Windows\: Permission denied
+
+
+error: could not compile `rustls` (build script) due to 1 previous error
+error: linking with `x86_64-w64-mingw32-gcc` failed: exit code: 1
+  |
+  = note: "x86_64-w64-mingw32-gcc" "-fno-use-linker-plugin" "-Wl,--dynamicbase" "-Wl,--disable-auto-image-base" "-m64" "-Wl,--high-entropy-va" "C:\\Users\\lenanalebaobao\\Documents\\GitHub\\YMusicV4\\desktopRust\\target\\release\\build\\libm/6925d45c30ebb7b1\\out\\rustcSRt2yV\\symbols.o" "<2 object files omitted>" "-Wl,-Bstatic" "<sysroot>\\lib\\rustlib\\x86_64-pc-windows-gnu\\lib/{libstd-*,libpanic_unwind-*,libobject-*,libmemchr-*,libaddr2line-*,libgimli-*,libcfg_if-*,libwindows_link-*,librustc_demangle-*,libstd_detect-*,libhashbrown-*,librustc_std_workspace_alloc-*,libminiz_oxide-*,libadler2-*,libunwind-*,liblibc-*,librustc_std_workspace_core-*,liballoc-*,libcore-*,libcompiler_builtins-*}.rlib" "-Wl,-Bdynamic" "-lkernel32" "-lkernel32" "-lntdll" "-luserenv" "-lws2_32" "-ldbghelp" "-lsynchronization" "-lgcc_eh" "-l:libpthread.a" "-lmsvcrt" "-lmingwex" "-lmingw32" "-lgcc" "-lmsvcrt" "-lmingwex" "-luser32" "-lkernel32" "-Wl,--nxcompat" "-o" "C:\\Users\\lenanalebaobao\\Documents\\GitHub\\YMusicV4\\desktopRust\\target\\release\\build\\libm/6925d45c30ebb7b1\\out\\build_script_build.exe" "-Wl,--gc-sections" "-Wl,--strip-debug" "-nodefaultlibs"
+  = note: some arguments are omitted. use `--verbose` to show all linker arguments
+  = note: Cannot create temporary file in C:\Windows\: Permission denied
+
+
+error: could not compile `libm` (build script) due to 1 previous error
+error: linking with `x86_64-w64-mingw32-gcc` failed: exit code: 1
+  |
+  = note: "x86_64-w64-mingw32-gcc" "-fno-use-linker-plugin" "-Wl,--dynamicbase" "-Wl,--disable-auto-image-base" "-m64" "-Wl,--high-entropy-va" "C:\\Users\\lenanalebaobao\\Documents\\GitHub\\YMusicV4\\desktopRust\\target\\release\\build\\crossbeam-deque/713442b9167f9c62\\out\\rustchvmcHr\\symbols.o" "<2 object files omitted>" "-Wl,-Bstatic" "<sysroot>\\lib\\rustlib\\x86_64-pc-windows-gnu\\lib/{libstd-*,libpanic_unwind-*,libobject-*,libmemchr-*,libaddr2line-*,libgimli-*,libcfg_if-*,libwindows_link-*,librustc_demangle-*,libstd_detect-*,libhashbrown-*,librustc_std_workspace_alloc-*,libminiz_oxide-*,libadler2-*,libunwind-*,liblibc-*,librustc_std_workspace_core-*,liballoc-*,libcore-*,libcompiler_builtins-*}.rlib" "-Wl,-Bdynamic" "-lkernel32" "-lkernel32" "-lntdll" "-luserenv" "-lws2_32" "-ldbghelp" "-lsynchronization" "-lgcc_eh" "-l:libpthread.a" "-lmsvcrt" "-lmingwex" "-lmingw32" "-lgcc" "-lmsvcrt" "-lmingwex" "-luser32" "-lkernel32" "-Wl,--nxcompat" "-o" "C:\\Users\\lenanalebaobao\\Documents\\GitHub\\YMusicV4\\desktopRust\\target\\release\\build\\crossbeam-deque/713442b9167f9c62\\out\\build_script_build.exe" "-Wl,--gc-sections" "-Wl,--strip-debug" "-nodefaultlibs"
+  = note: some arguments are omitted. use `--verbose` to show all linker arguments
+  = note: Cannot create temporary file in C:\Windows\: Permission denied
+
+
+error: linking with `x86_64-w64-mingw32-gcc` failed: exit code: 1
+  |
+  = note: "x86_64-w64-mingw32-gcc" "-fno-use-linker-plugin" "-Wl,--dynamicbase" "-Wl,--disable-auto-image-base" "-m64" "-Wl,--high-entropy-va" "C:\\Users\\lenanalebaobao\\Documents\\GitHub\\YMusicV4\\desktopRust\\target\\release\\build\\icu_properties_data/075c120de9845a25\\out\\rustcuEJNs2\\symbols.o" "<2 object files omitted>" "-Wl,-Bstatic" "<sysroot>\\lib\\rustlib\\x86_64-pc-windows-gnu\\lib/{libstd-*,libpanic_unwind-*,libobject-*,libmemchr-*,libaddr2line-*,libgimli-*,libcfg_if-*,libwindows_link-*,librustc_demangle-*,libstd_detect-*,libhashbrown-*,librustc_std_workspace_alloc-*,libminiz_oxide-*,libadler2-*,libunwind-*,liblibc-*,librustc_std_workspace_core-*,liballoc-*,libcore-*,libcompiler_builtins-*}.rlib" "-Wl,-Bdynamic" "-lkernel32" "-lkernel32" "-lntdll" "-luserenv" "-lws2_32" "-ldbghelp" "-lsynchronization" "-lgcc_eh" "-l:libpthread.a" "-lmsvcrt" "-lmingwex" "-lmingw32" "-lgcc" "-lmsvcrt" "-lmingwex" "-luser32" "-lkernel32" "-Wl,--nxcompat" "-o" "C:\\Users\\lenanalebaobao\\Documents\\GitHub\\YMusicV4\\desktopRust\\target\\release\\build\\icu_properties_data/075c120de9845a25\\out\\build_script_build.exe" "-Wl,--gc-sections" "-Wl,--strip-debug" "-nodefaultlibs"
+  = note: some arguments are omitted. use `--verbose` to show all linker arguments
+  = note: Cannot create temporary file in C:\Windows\: Permission denied
+
+
+error: could not compile `crossbeam-deque` (build script) due to 1 previous error
+error: could not compile `icu_properties_data` (build script) due to 1 previous error
+error: dlltool could not create import library with C:\msys64\ucrt64\bin\dlltool.exe -d C:\Users\lenanalebaobao\Documents\GitHub\YMusicV4\desktopRust\target\release\build\windows-strings/02ee1db91675b0ac\out\rustc206zzD\kernel32.dll_imports.def -D kernel32.dll -l C:\Users\lenanalebaobao\Documents\GitHub\YMusicV4\desktopRust\target\release\build\windows-strings/02ee1db91675b0ac\out\rustc206zzD\kernel32.dll_imports.lib -m i386:x86-64 -f --64 --no-leading-underscore --temp-prefix kernel32.dll:
+
+       Cannot create temporary file in C:\Windows\: Permission denied␍
+
+
+error: could not compile `windows-strings` (lib) due to 1 previous error
+error: dlltool could not create import library with C:\msys64\ucrt64\bin\dlltool.exe -d C:\Users\lenanalebaobao\Documents\GitHub\YMusicV4\desktopRust\target\release\build\windows-registry/e684d7a62790c045\out\rustcrZmn7S\kernel32.dll_imports.def -D kernel32.dll -l C:\Users\lenanalebaobao\Documents\GitHub\YMusicV4\desktopRust\target\release\build\windows-registry/e684d7a62790c045\out\rustcrZmn7S\kernel32.dll_imports.lib -m i386:x86-64 -f --64 --no-leading-underscore --temp-prefix kernel32.dll:
+
+       Cannot create temporary file in C:\Windows\: Permission denied␍
+
+
+error: could not compile `windows-registry` (lib) due to 1 previous error
+error: dlltool could not create import library with C:\msys64\ucrt64\bin\dlltool.exe -d C:\Users\lenanalebaobao\Documents\GitHub\YMusicV4\desktopRust\target\release\build\windows-sys/30f32a001bf1a9b0\out\rustctGV2PC\kernel32.dll_imports.def -D kernel32.dll -l C:\Users\lenanalebaobao\Documents\GitHub\YMusicV4\desktopRust\target\release\build\windows-sys/30f32a001bf1a9b0\out\rustctGV2PC\kernel32.dll_imports.lib -m i386:x86-64 -f --64 --no-leading-underscore --temp-prefix kernel32.dll:
+
+       Cannot create temporary file in C:\Windows\: Permission denied␍
+
+
+error: could not compile `windows-sys` (lib) due to 1 previous error
+error: dlltool could not create import library with C:\msys64\ucrt64\bin\dlltool.exe -d C:\Users\lenanalebaobao\Documents\GitHub\YMusicV4\desktopRust\target\release\build\windows-sys/fd5bb2e0c38f41ed\out\rustcvLbe7l\ntdll.dll_imports.def -D ntdll.dll -l C:\Users\lenanalebaobao\Documents\GitHub\YMusicV4\desktopRust\target\release\build\windows-sys/fd5bb2e0c38f41ed\out\rustcvLbe7l\ntdll.dll_imports.lib -m i386:x86-64 -f --64 --no-leading-underscore --temp-prefix ntdll.dll:
+
+       Cannot create temporary file in C:\Windows\: Permission denied␍
+
+
+error: could not compile `windows-sys` (lib) due to 1 previous error
+
+lenanalebaobao@DESKTOP-6ESMJ81 UCRT64 ~/Documents/GitHub/YMusicV4/desktopRust (main)
+$
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
